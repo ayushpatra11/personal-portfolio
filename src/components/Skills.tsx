@@ -22,7 +22,7 @@ export default function Skills() {
             transition={{ duration: 0.5 }}
             className="section-label relative z-10"
           >
-            05 — Skills
+            05 · Skills
           </motion.p>
         </div>
 

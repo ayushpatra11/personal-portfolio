@@ -29,7 +29,7 @@ function CareerEntry({ item, i }: { item: (typeof career)[0]; i: number }) {
       <ul className="space-y-2 mb-4">
         {item.description.map((d, j) => (
           <li key={j} className="text-ink-500 text-sm leading-relaxed flex gap-3">
-            <span className="text-ink-100 mt-0.5 shrink-0">—</span>
+            <span className="text-ink-100 mt-0.5 shrink-0">•</span>
             {d}
           </li>
         ))}
@@ -53,7 +53,7 @@ export default function Career() {
       <div className="grid md:grid-cols-[200px_1fr] gap-12 md:gap-20">
         <div className="pt-1 relative">
           <span aria-hidden className="absolute top-0 right-0 font-display font-bold text-[5rem] leading-none text-ink-100 select-none pointer-events-none">
-            03
+            02
           </span>
           <motion.p
             ref={ref}
@@ -62,7 +62,7 @@ export default function Career() {
             transition={{ duration: 0.5 }}
             className="section-label relative z-10"
           >
-            03 — Career
+            02 · Career
           </motion.p>
         </div>
 

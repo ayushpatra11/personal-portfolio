@@ -7,9 +7,9 @@ import Image from 'next/image';
 const revealEase = [0.76, 0, 0.24, 1] as const;
 
 const marqueeItems = [
+  'Canonical',
+  'Kubernetes',
   'Software Engineer',
-  'University of Manchester',
-  'Hughes Systique',
 ];
 
 function MagneticLink({
@@ -99,11 +99,9 @@ export default function Hero() {
               transition={{ duration: 0.85, delay: 0.38, ease: revealEase }}
               className="text-ink-500 text-lg max-w-xl leading-relaxed"
             >
-              Software engineer with a background in{' '}
-              <em className="font-display italic text-ink-700">Software Defined Networking</em> —
-              two years building low-latency systems for satellite communication and ORAN
-              infrastructure at Hughes Systique, and an MSc in Advanced Computer Science
-              from the University of Manchester.
+              Software Engineer working on{' '}
+              <em className="font-display italic text-ink-700">SDN</em> at Canonical, with a
+              special focus on Kubernetes.
             </motion.p>
           </div>
 
@@ -152,6 +150,7 @@ export default function Hero() {
 
       {/* Marquee ribbon */}
       <motion.div
+        aria-hidden
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1, duration: 0.8 }}
@@ -159,10 +158,10 @@ export default function Hero() {
       >
         <motion.div
           animate={{ x: ['0%', '-50%'] }}
-          transition={{ duration: 14, repeat: Infinity, ease: 'linear' }}
-          className="flex whitespace-nowrap gap-0"
+          transition={{ duration: 32, repeat: Infinity, ease: 'linear' }}
+          className="flex w-max whitespace-nowrap gap-0"
         >
-          {[...marqueeItems, ...marqueeItems, ...marqueeItems, ...marqueeItems].map((item, i) => (
+          {Array.from({ length: 12 }, () => marqueeItems).flat().map((item, i) => (
             <span key={i} className="font-mono text-[11px] text-ink-300 tracking-wide">
               {item}
               <span className="mx-8 text-ink-200">·</span>

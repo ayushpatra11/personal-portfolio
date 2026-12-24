@@ -2,14 +2,14 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Ayush Patra — Software Engineer',
+  title: 'Ayush Patra | Software Engineer',
   description:
-    'Personal portfolio of Ayush Patra — Software Engineer with a passion for networking, systems programming, and distributed infrastructure. Interviewed at Google, Cloudflare, and Canonical.',
-  keywords: ['Ayush Patra', 'software engineer', 'networking', 'portfolio', 'Cloudflare', 'Google'],
+    'Ayush Patra is a Software Engineer at Canonical working on SDN, with a special focus on Kubernetes.',
+  keywords: ['Ayush Patra', 'software engineer', 'networking', 'portfolio', 'Canonical', 'Kubernetes', 'SDN'],
   authors: [{ name: 'Ayush Patra' }],
   openGraph: {
-    title: 'Ayush Patra — Software Engineer',
-    description: 'Software Engineer passionate about networking & systems programming.',
+    title: 'Ayush Patra | Software Engineer',
+    description: 'Software Engineer working on SDN at Canonical.',
     type: 'website',
   },
   twitter: {

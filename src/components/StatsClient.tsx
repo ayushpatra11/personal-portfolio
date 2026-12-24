@@ -3,12 +3,13 @@
 import { useRef, useEffect, useState } from 'react';
 import { motion, useInView, useSpring, useTransform } from 'framer-motion';
 import type { GitHubStats } from '@/lib/github';
+import { GITHUB_USERNAME, GITHUB_WORK_USERNAME } from '@/lib/data';
 
 const highlights = [
-  { value: '97%', label: 'Call success rate — Layer 4 C++ allocation algorithm' },
-  { value: '99.1%', label: 'Call completion rate under 2,500 calls/second load' },
-  { value: '~30%', label: 'Calibration efficiency gain from resource safeguards' },
-  { value: '87%', label: 'ML intrusion detection accuracy on UNSW-NB15 dataset' },
+  { value: '97%', label: 'Call success rate with my Layer 4 C++ allocator' },
+  { value: '99.1%', label: 'Call completion rate at 2,500 calls per second' },
+  { value: '~30%', label: 'Better calibration efficiency from resource safeguards' },
+  { value: '87%', label: 'Intrusion detection accuracy on UNSW-NB15' },
   { value: '92.6%', label: 'CNN image classification accuracy on CIFAR' },
 ];
 
@@ -39,6 +40,34 @@ function CountUp({ value, inView }: { value: string; inView: boolean }) {
   }, [inView, num, spring, match]);
 
   return <motion.span>{display}</motion.span>;
+}
+
+function GitHubHeading({ label, username }: { label: string; username: string }) {
+  return (
+    <p className="section-label mb-1">
+      {label}{' '}
+      <a
+        href={`https://github.com/${username}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="text-ink-400 hover:text-ink-900 transition-colors border-b border-ink-200 pb-px normal-case"
+      >
+        github.com/{username}
+      </a>
+    </p>
+  );
+}
+
+function ContributionGraph({ username }: { username: string }) {
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={`https://ghchart.rshah.org/2d6a4f/${username}`}
+      alt={`GitHub contribution graph for ${username}`}
+      className="w-full"
+      loading="lazy"
+    />
+  );
 }
 
 // Animates a plain integer from zero
@@ -178,7 +207,7 @@ export default function StatsClient({
             transition={{ duration: 0.5 }}
             className="section-label relative z-10"
           >
-            06 — Stats
+            06 · Stats
           </motion.p>
         </div>
 
@@ -225,17 +254,7 @@ export default function StatsClient({
             transition={{ duration: 0.5, delay: 0.5 }}
             className="mb-14"
           >
-            <p className="section-label mb-1">
-              GitHub —{' '}
-              <a
-                href="https://github.com/ayushpatra11"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-ink-400 hover:text-ink-900 transition-colors border-b border-ink-200 pb-px normal-case"
-              >
-                github.com/ayushpatra11
-              </a>
-            </p>
+            <GitHubHeading label="Personal GitHub" username={GITHUB_USERNAME} />
 
             <div className="grid grid-cols-3 gap-0 mt-2">
               <AnimatedStat label="public repos" value={gh.publicRepos} inView={inView} />
@@ -246,13 +265,13 @@ export default function StatsClient({
             {/* GitHub contribution graph */}
             <div className="mt-8 pt-5 border-t border-ink-100">
               <p className="text-xs text-ink-300 mb-4 tracking-wide uppercase font-mono">Contribution activity</p>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="https://ghchart.rshah.org/2d6a4f/ayushpatra11"
-                alt="GitHub contribution graph"
-                className="w-full"
-                loading="lazy"
-              />
+              <ContributionGraph username={GITHUB_USERNAME} />
+            </div>
+
+            <div className="mt-8 pt-5 border-t border-ink-100">
+              <GitHubHeading label="Work GitHub (Canonical)" username={GITHUB_WORK_USERNAME} />
+              <p className="text-xs text-ink-300 mb-4">This is my work account.</p>
+              <ContributionGraph username={GITHUB_WORK_USERNAME} />
             </div>
           </motion.div>
 
