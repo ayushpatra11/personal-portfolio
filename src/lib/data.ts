@@ -6,12 +6,6 @@ export const LEETCODE_USERNAME = 'ayushpatra11';
 
 export const projects: Project[] = [
   {
-    title: 'Canonical',
-    description: 'Exploring networking possibilities at the OS level inspired by Kubernetes.',
-    tags: ['Kubernetes', 'Linux', 'Networking'],
-    featured: true,
-  },
-  {
     title: 'Neuromorphic Routing on Network-on-Chip',
     description:
       'My MSc dissertation. I built a C++ pipeline to compare two spike routing algorithms on speed, accuracy and energy use, with the spiking neural networks modelled in SNNTorch.',
@@ -43,7 +37,7 @@ export const career: CareerItem[] = [
     period: 'Aug 2026 – Present',
     location: 'Remote, UK',
     description: [
-      'First member on the team, hired by Mark Shuttleworth. I work on Kubernetes networking and look at ways to improve the Linux networking stack.',
+      'Exploring networking possibilities at the OS level inspired by Kubernetes.',
     ],
     tags: ['Kubernetes', 'Linux Kernel', 'Networking', 'Go'],
     current: true,

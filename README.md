@@ -58,9 +58,9 @@ public/
 
 - **Hero** — intro, photo, links
 - **About** — background and areas of focus
-- **Projects** — selected work with GitHub links
 - **Career** — professional experience
 - **Education** — degrees and academic background
+- **Projects** — selected work with GitHub links
 - **Skills** — languages, tools, and practices
 - **Stats** — live GitHub activity and LeetCode solve count
 
