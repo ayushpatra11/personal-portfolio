@@ -150,6 +150,7 @@ export default function Hero() {
 
       {/* Marquee ribbon */}
       <motion.div
+        aria-hidden
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1, duration: 0.8 }}
@@ -157,10 +158,10 @@ export default function Hero() {
       >
         <motion.div
           animate={{ x: ['0%', '-50%'] }}
-          transition={{ duration: 16, repeat: Infinity, ease: 'linear' }}
-          className="flex whitespace-nowrap gap-0"
+          transition={{ duration: 32, repeat: Infinity, ease: 'linear' }}
+          className="flex w-max whitespace-nowrap gap-0"
         >
-          {Array.from({ length: 6 }, () => marqueeItems).flat().map((item, i) => (
+          {Array.from({ length: 12 }, () => marqueeItems).flat().map((item, i) => (
             <span key={i} className="font-mono text-[11px] text-ink-300 tracking-wide">
               {item}
               <span className="mx-8 text-ink-200">·</span>
