@@ -63,8 +63,8 @@ export default function About() {
             <p>
               I joined Canonical in August 2026 as a Software Engineer 1, diving deeper into
               Kubernetes networking infrastructure and exploring enhancement options for the
-              Linux networking stack. I was hired as the first member on the team by Mark
-              Shuttleworth, the founder and CEO of Canonical - the creators of Ubuntu.
+              Linux networking stack. I was hired as the first member of the team by Mark
+              Shuttleworth, founder and CEO of Canonical, the company that created Ubuntu.
             </p>
             <p>
               Before that, at Hughes Systique I worked on Layer 4 for satellite communication

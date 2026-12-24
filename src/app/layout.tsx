@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   title: 'Ayush Patra | Software Engineer',
   description:
     'Ayush Patra is a Software Engineer at Canonical working on SDN, with a special focus on Kubernetes.',
-  keywords: ['Ayush Patra', 'software engineer', 'networking', 'portfolio', 'Cloudflare', 'Google'],
+  keywords: ['Ayush Patra', 'software engineer', 'networking', 'portfolio', 'Canonical', 'Kubernetes', 'SDN'],
   authors: [{ name: 'Ayush Patra' }],
   openGraph: {
     title: 'Ayush Patra | Software Engineer',
