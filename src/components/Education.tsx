@@ -31,7 +31,7 @@ function EduEntry({ item, i }: { item: (typeof education)[0]; i: number }) {
       <ul className="space-y-2">
         {item.achievements.map((a) => (
           <li key={a} className="text-ink-500 text-sm leading-relaxed flex gap-3">
-            <span className="text-ink-100 mt-0.5 shrink-0">—</span>
+            <span className="text-ink-100 mt-0.5 shrink-0">•</span>
             {a}
           </li>
         ))}
@@ -58,7 +58,7 @@ export default function Education() {
             transition={{ duration: 0.5 }}
             className="section-label relative z-10"
           >
-            04 — Education
+            04 · Education
           </motion.p>
         </div>
 

@@ -3,10 +3,18 @@
 import { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
 
-const pillars = [
-  { label: 'Networking', body: 'TCP/IP, BGP, OSPF, ORAN — focused on the protocol layers where system performance is actually decided.' },
-  { label: 'Systems', body: 'Low-latency C++ at Layer 4, runtime profiling under 2,500 calls/second, satellite communication and ORAN stacks.' },
-  { label: 'Research', body: 'MSc dissertation on neuromorphic routing for NoC architectures. Machine learning applied to network traffic classification.' },
+const pillars: { label: string; body?: string; tags?: string[] }[] = [
+  {
+    label: 'Networking',
+    tags: [
+      'Cilium', 'CNI', 'eBPF', 'XDP', 'tc', 'kube-proxy replacement', 'Services', 'NetworkPolicy',
+      'Gateway API', 'Ingress', 'CoreDNS', 'IPAM', 'VXLAN', 'Geneve', 'Native routing',
+      'BGP control plane', 'BFD', 'L2 announcements', 'Egress Gateway', 'Cluster Mesh', 'Hubble',
+      'Envoy', 'Maglev', 'DSR', 'SNAT', 'conntrack', 'netfilter', 'WireGuard', 'IPsec',
+    ],
+  },
+  { label: 'Systems', body: 'Low-latency C++ at Layer 4, profiling under heavy call loads, and satellite and ORAN stacks.' },
+  { label: 'Research', body: 'My MSc dissertation was on neuromorphic routing for Network-on-Chip. I have also used machine learning to classify network traffic.' },
 ];
 
 export default function About() {
@@ -27,7 +35,7 @@ export default function About() {
             transition={{ duration: 0.5 }}
             className="section-label relative z-10"
           >
-            01 — About
+            01 · About
           </motion.p>
         </div>
 
@@ -53,19 +61,20 @@ export default function About() {
             className="text-ink-500 space-y-4 leading-relaxed mb-12"
           >
             <p>
-              At Hughes Systique, I worked on Layer 4 for satellite communication and ORAN
-              stacks — the kind of work where a 1% improvement in call success rate means
-              something real. I wrote critical C++ modules, profiled under loads of 2,500 calls
-              per second, and fixed faults that could not be reproduced in a simulator.
+              I joined Canonical in August 2026 as a Software Engineer 1, diving deeper into
+              Kubernetes networking infrastructure and exploring enhancement options for the
+              Linux networking stack. I was hired as the first member on the team by Mark
+              Shuttleworth, the founder and CEO of Canonical - the creators of Ubuntu.
             </p>
             <p>
-              My MSc at Manchester deepened my interest in neuromorphic computing and machine
-              learning. I am equally at home in a terminal as I am in a research paper.
+              Before that, at Hughes Systique I worked on Layer 4 for satellite communication
+              and ORAN stacks, the kind of work where a 1% improvement in call success rate
+              means something real. I wrote critical C++ modules, profiled under loads of 2,500
+              calls per second, and fixed faults that could not be reproduced in a simulator.
             </p>
             <p>
-              I am currently building netvisor, a personal CLI tool for orchestrating kernel
-              network configuration across environments that use LXD, MAAS, OVN and Kubernetes
-              — designed to surface conflicts and prevent resource allocation clashes.
+              My MSc at Manchester also deepened my interest in neuromorphic computing and
+              machine learning. I am equally at home in a terminal as I am in a research paper.
             </p>
           </motion.div>
 
@@ -81,7 +90,15 @@ export default function About() {
                 <span className="font-display italic text-ink-300 text-sm w-24 shrink-0 pt-0.5">
                   {p.label}
                 </span>
-                <p className="text-ink-500 text-sm leading-relaxed">{p.body}</p>
+                {p.tags ? (
+                  <div className="flex flex-wrap gap-1.5">
+                    {p.tags.map((t) => (
+                      <span key={t} className="tag">{t}</span>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="text-ink-500 text-sm leading-relaxed">{p.body}</p>
+                )}
               </motion.div>
             ))}
           </div>

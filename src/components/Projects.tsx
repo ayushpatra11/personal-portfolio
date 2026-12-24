@@ -71,7 +71,7 @@ export default function Projects() {
             transition={{ duration: 0.5 }}
             className="section-label relative z-10"
           >
-            02 — Projects
+            02 · Projects
           </motion.p>
         </div>
 

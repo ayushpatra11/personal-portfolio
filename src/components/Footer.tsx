@@ -2,6 +2,7 @@
 
 const links = [
   { label: 'GitHub', href: 'https://github.com/ayushpatra11' },
+  { label: 'GitHub (work)', href: 'https://github.com/canonicalayush' },
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/ayushpatra11' },
   { label: 'Twitter', href: 'https://twitter.com/ayushpatra11' },
   { label: 'Email', href: 'mailto:ayushpatra11@gmail.com' },

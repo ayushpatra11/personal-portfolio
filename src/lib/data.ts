@@ -1,28 +1,35 @@
 import type { Project, CareerItem, EducationItem, SkillCategory } from './types';
 
 export const GITHUB_USERNAME = 'ayushpatra11';
+export const GITHUB_WORK_USERNAME = 'canonicalayush';
 export const LEETCODE_USERNAME = 'ayushpatra11';
 
 export const projects: Project[] = [
   {
+    title: 'Canonical',
+    description: 'Exploring networking possibilities at the OS level inspired by Kubernetes.',
+    tags: ['Kubernetes', 'Linux', 'Networking'],
+    featured: true,
+  },
+  {
     title: 'Neuromorphic Routing on Network-on-Chip',
     description:
-      'MSc dissertation. A C++ pipeline benchmarking fast, accurate, and energy-aware spike routing techniques for neuromorphic platforms. SNN representations were derived using SNNTorch in Python, with two routing algorithms evaluated at scale.',
+      'My MSc dissertation. I built a C++ pipeline to compare two spike routing algorithms on speed, accuracy and energy use, with the spiking neural networks modelled in SNNTorch.',
     tags: ['C++', 'Python', 'SNNTorch', 'NoC', 'Neuromorphic Computing', 'Systems'],
     github: 'https://github.com/ayushpatra11/NeuromorphicModelling',
     featured: true,
   },
   {
-    title: 'Intrusion Detection — ML on Network Traffic',
+    title: 'Intrusion Detection with ML',
     description:
-      'Supervised learning model trained to classify network traffic as benign or malicious on the UNSW-NB15 dataset, achieving 87% test accuracy and a False Alarm Rate of 0.009.',
+      'A model that tells benign network traffic from malicious, trained on UNSW-NB15. It reached 87% test accuracy with a false alarm rate of 0.009.',
     tags: ['Python', 'Scikit-Learn', 'ML', 'Network Security', 'UNSW-NB15'],
     featured: true,
   },
   {
-    title: 'netvisor — Kernel Networking CLI',
+    title: 'netvisor: Kernel Networking CLI',
     description:
-      'CLI tool for orchestrating kernel network configuration in environments that use LXD, MAAS, OVN and Kubernetes. Designed to surface conflicts across multiple networking layers and prevent resource allocation clashes. Currently in active development.',
+      'A CLI I am building to manage kernel network config on machines running LXD, MAAS, OVN and Kubernetes, and to catch clashes between them early.',
     tags: ['Go', 'Linux Kernel', 'LXD', 'MAAS', 'OVN', 'Kubernetes', 'Networking', 'CLI'],
     github: 'https://github.com/ayushpatra11/netvisor',
     featured: true,
@@ -36,7 +43,7 @@ export const career: CareerItem[] = [
     period: 'Aug 2026 – Present',
     location: 'Remote, UK',
     description: [
-      'Hired by Mr. Mark Shuttleworth, building Kubernetes networking infrastructure on the Linux kernel stack, as the first dedicated networking engineer on the team.',
+      'First member on the team, hired by Mark Shuttleworth. I work on Kubernetes networking and look at ways to improve the Linux networking stack.',
     ],
     tags: ['Kubernetes', 'Linux Kernel', 'Networking', 'Go'],
     current: true,
@@ -47,10 +54,10 @@ export const career: CareerItem[] = [
     period: 'Jul 2022 – Aug 2024',
     location: 'Gurgaon, India',
     description: [
-      'Designed an end-to-end low-latency call resource allocation algorithm for Layer 4 in C++, achieving a 97% call success rate and increasing calibration efficiency by ~30%.',
-      'Enhanced proprietary telecom simulators in Python for heavy call-load scenarios, hitting a 99.1% call completion rate.',
-      'Conducted runtime profiling, fault analysis, and performance tuning under peak loads of 2,500 calls/second.',
-      'Built a ReactJS and SQLite3 ETL dashboard displaying live xApp traffic in real time; integrated custom xApps with the OAI 5G core via containerisation.',
+      'Wrote a low-latency call resource allocation algorithm for Layer 4 in C++. It reached a 97% call success rate and made calibration about 30% more efficient.',
+      'Extended our in-house telecom simulators in Python to handle heavy call loads, reaching a 99.1% call completion rate.',
+      'Profiled, debugged and tuned the stack at peaks of 2,500 calls per second.',
+      'Built a live dashboard for xApp traffic with ReactJS and SQLite3, and containerised custom xApps to work with the OAI 5G core.',
     ],
     tags: ['C++', 'Python', '5G / OAI', 'ORAN', 'ReactJS', 'SQLite3', 'System Design', 'Unit Testing', 'GDB / Valgrind', 'Fault Analysis', 'CI / CD'],
     current: false,
@@ -61,8 +68,8 @@ export const career: CareerItem[] = [
     period: 'Aug 2021 – Nov 2021',
     location: 'Gurgaon, India',
     description: [
-      'Designed mobile and web interfaces for the Broker Mitra App using Figma, improving UX and product design.',
-      'Implemented OTP login and refined the UI, streamlining the flow for 50+ monthly active users.',
+      'Designed the mobile and web screens for the Broker Mitra app in Figma.',
+      'Added OTP login and tidied up the UI for 50+ monthly users.',
     ],
     tags: ['React', 'HTML / CSS', 'JavaScript', 'Figma', 'UI / UX', 'Component Design'],
     current: false,
@@ -79,7 +86,7 @@ export const education: EducationItem[] = [
       'Grade: 72.5%',
       'Manchester, United Kingdom',
       'Focus: Networking, Neuromorphic Computing, ML, Distributed Systems',
-      'GreatUniHackathon — HireAI project',
+      'Built HireAI at GreatUniHackathon',
     ],
     logo: '/images/muj.png',
   },
@@ -101,7 +108,7 @@ export const education: EducationItem[] = [
     field: 'Science (CBSE)',
     period: '2004 – 2018',
     achievements: [
-      'Grade: 96.2% — 12th, CBSE',
+      'Grade: 96.2% (12th, CBSE)',
       'Click Photography Club, Cinephilia Videography Club',
     ],
     logo: '/images/hxls.png',
@@ -117,7 +124,7 @@ export const skillCategories: SkillCategory[] = [
   {
     name: 'Networking & Systems',
     icon: '🌐',
-    skills: ['TCP / IP', 'BGP', 'OSPF', 'SDN', '5G / ORAN', 'OVN', 'eBPF (learning)', 'Wireshark'],
+    skills: ['TCP / IP', 'BGP', 'OSPF', 'SDN', '5G / ORAN', 'OVN', 'eBPF', 'Wireshark'],
   },
   {
     name: 'Engineering Practices',
